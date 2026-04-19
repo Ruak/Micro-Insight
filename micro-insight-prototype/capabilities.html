@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>能力链路 · Micro-Insight</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+  <div class="compliance-strip">
+    <strong>辅助分析，非医疗诊断。</strong> 本页描述技术能力边界，不构成功效承诺。
+  </div>
+
+  <header class="nav" data-open="false">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">Micro-<span>Insight</span></a>
+      <button type="button" class="nav-menu-toggle" aria-expanded="false" aria-controls="site-nav-collapse">菜单</button>
+      <div class="nav-collapse" id="site-nav-collapse">
+        <ul class="nav-links">
+          <li><a href="index.html">首页</a></li>
+          <li><a href="capabilities.html" aria-current="page">能力链路</a></li>
+          <li><a href="scenarios.html">场景方案</a></li>
+          <li><a href="knowledge.html">知识库</a></li>
+          <li><a href="trust.html">合规与信任</a></li>
+        </ul>
+        <div class="nav-cta">
+          <a class="btn btn-ghost" href="scenarios.html">场景方案</a>
+          <a class="btn btn-primary" href="demo.html">演示台</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <p class="breadcrumb"><a href="index.html">首页</a> · 能力链路</p>
+    <h1>MOL + AU + LLM：三层证据如何对齐</h1>
+    <p class="lead">先捕获「哪里在动」——微动态提示时间窗口，AU 对应 FACS 的肌肉描述（Sayette 等，2001）——再让大模型在<strong>禁用测谎/确诊话术</strong>的约束下组织语言（参见 Levine，2018；<a href="knowledge.html">知识库</a>）。</p>
+  </div>
+
+  <section class="section" style="padding-top:0">
+    <div class="split-feature">
+      <div class="prose">
+        <div class="number-step">
+          <span class="n">1</span>
+          <div>
+            <h3>MOL · 微表情动态</h3>
+            <p>片段级类别概率与关键帧偏离，用于缩小人工回看范围。文献对「微表情—欺骗」链条多有保留（Levine，2018），故模块输出禁止被营销为测谎证据。</p>
+          </div>
+        </div>
+        <div class="number-step">
+          <span class="n">2</span>
+          <div>
+            <h3>AU · 面部动作单元</h3>
+            <p>presence / intensity 对齐同一时间轴。FACS 的优势是客观描述<strong>肌肉活动</strong>（Paul Ekman Group）；自动 AU 应接受与人工认证编码员不同的误差结构，并在报告中披露。</p>
+          </div>
+        </div>
+        <div class="number-step">
+          <span class="n">3</span>
+          <div>
+            <h3>LLM · 约束推理</h3>
+            <p>输入场景文本 + 融合特征；输出 JSON（结论档位、置信度、证据、caveats）。提示词与 RAG 应挂载 <a href="data/knowledge-base.json"><code>knowledge-base.json</code></a> 中的禁区与引用，避免幻觉式诊断。</p>
+          </div>
+        </div>
+        <p style="margin-top:2rem">
+          <a class="btn btn-primary" href="demo.html">在演示台查看布局</a>
+        </p>
+      </div>
+      <div>
+        <div class="trio-card" style="margin-bottom:1rem">
+          <h3 style="margin-top:0">融合与审计</h3>
+          <p style="margin:0">AU 共现 pattern、视频质量分、模型 checksum、知识库版本号写入页脚，便于对照 Ghorbankhani &amp; Safara（2025）所说的可解释性与临床转化要求。</p>
+        </div>
+        <div class="trio-card">
+          <h3 style="margin-top:0">界面与设计</h3>
+          <p style="margin:0">工作台信息架构遵循 <a href="https://github.com/pbakaus/impeccable/tree/main/.cursor/skills/frontend-design">frontend-design</a>；科学措辞遵循 <a href="knowledge.html">知识库</a> 引用的文献边界。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-site">
+    <nav aria-label="页脚">
+      <a href="index.html">首页</a>
+      <a href="demo.html">演示台</a>
+      <a href="knowledge.html">知识库</a>
+      <a href="trust.html">合规与信任</a>
+    </nav>
+  </footer>
+
+  <script src="js/site-nav.js"></script>
+</body>
+</html>

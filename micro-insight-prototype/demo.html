@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>分析演示台 · Micro-Insight</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body class="demo-page-body">
+  <div class="compliance-strip">
+    <strong>演示数据均为模拟。</strong> 联动逻辑用于展示交互，不代表真实模型效果。
+  </div>
+
+  <header class="nav nav--app" data-open="false">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">Micro-<span>Insight</span></a>
+      <button type="button" class="nav-menu-toggle" aria-expanded="false" aria-controls="demo-nav-collapse">菜单</button>
+      <div class="nav-collapse" id="demo-nav-collapse">
+        <ul class="nav-links">
+          <li><a href="index.html">首页</a></li>
+          <li><a href="capabilities.html">能力链路</a></li>
+          <li><a href="scenarios.html">场景方案</a></li>
+          <li><a href="knowledge.html">知识库</a></li>
+          <li><a href="trust.html">合规与信任</a></li>
+          <li><a href="demo.html" aria-current="page">演示台</a></li>
+        </ul>
+        <div class="nav-cta">
+          <a class="btn btn-ghost" href="trust.html">能力与边界</a>
+          <a class="btn btn-primary" href="index.html">产品首页</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="demo-toolbar">
+    <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap">
+      <h1>分析工作台</h1>
+      <span class="breadcrumb" style="margin:0">模拟会话 · 单次分析</span>
+    </div>
+    <div class="toolbar-badges">
+      <span class="badge badge--live">离线原型</span>
+      <span class="badge">质量 82</span>
+      <span class="badge badge--mute">模型占位 · 知识库 v1 已挂 PRD</span>
+    </div>
+  </div>
+
+  <main class="demo-shell">
+    <div class="demo-canvas">
+      <!-- 媒体：宽幅优先，关键帧横滑 -->
+      <div class="panel">
+        <div class="panel-h">
+          <span>媒体与时间轴</span>
+          <span class="badge badge--mute" style="font-size:0.65rem">点击时间轴 · KF · 证据联动</span>
+        </div>
+        <div class="panel-body">
+          <div class="media-block">
+            <div>
+              <div class="fake-video" id="fakeVideoLabel">模拟画面 · 00:12</div>
+              <div class="timeline-row">
+                <span class="time-readout" id="timeReadout">00:12</span>
+                <div
+                  class="timeline-bar"
+                  id="timelineBar"
+                  role="slider"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="35"
+                  tabindex="0"
+                  aria-label="片段进度，点击跳转"
+                >
+                  <div class="timeline-progress" id="timelineProgress"></div>
+                </div>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--muted);margin-top:0.35rem">
+                <span>00:00</span><span>00:30</span><span>01:00</span>
+              </div>
+            </div>
+            <aside class="media-side" aria-label="知识点摘要（来自公开文献）">
+              <div>
+                <strong>知识库要点</strong>
+                <ul style="margin:0.35rem 0 0;padding-left:1rem;line-height:1.45">
+                  <li>FACS/AU 描述肌肉活动；训练编码员可对自发表情达成高一致性（Sayette 等，2001）。</li>
+                  <li>微表情不宜单独推断欺骗（Levine，2018）。</li>
+                  <li>抑郁 AI 仍需治理黑箱与偏差（Ghorbankhani &amp; Safara，2025）。</li>
+                </ul>
+              </div>
+              <div><a href="knowledge.html" style="color:var(--accent-text);font-weight:600">完整文献与 JSON →</a></div>
+            </aside>
+          </div>
+          <div>
+            <span style="font-size:0.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em">关键帧</span>
+            <div class="keyframe-scroll" id="keyframes"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 信号：左侧竖排 Tab（大屏更清晰），右侧宽图区 + Pattern 条 -->
+      <div class="panel">
+        <div class="panel-h">
+          <span>信号工作室</span>
+          <span style="font-size:0.72rem;color:var(--muted)">MOL / AU / 融合</span>
+        </div>
+        <div class="panel-body">
+          <div class="signal-studio">
+            <div class="tab-rail" role="tablist" aria-label="信号类型">
+              <button type="button" class="tab active" data-tab="mol" role="tab" aria-selected="true">MOL</button>
+              <button type="button" class="tab" data-tab="au" role="tab" aria-selected="false">AU</button>
+              <button type="button" class="tab" data-tab="fuse" role="tab" aria-selected="false">融合</button>
+            </div>
+            <div style="min-width:0">
+              <div class="chart-wrap">
+                <div class="chart-area" id="chartArea"></div>
+              </div>
+              <p class="chart-foot" id="chartCaption">微表情相关类别概率（模拟）</p>
+              <div class="pattern-strip" id="patternStrip" aria-label="模式提示"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右侧：固定检验栏，结论 + 可滚动证据 -->
+    <aside class="demo-inspector" aria-label="结构化结论与证据">
+      <div class="panel">
+        <div class="panel-h">研判摘要</div>
+        <div class="panel-body">
+          <div class="verdict-box">
+            <div class="label">综合研判（模拟）</div>
+            <div class="verdict-row">
+              <strong id="verdictText">证据不足 · 建议复核</strong>
+              <span class="conf" id="confText">置信 0.42</span>
+            </div>
+          </div>
+          <p style="font-size:0.8125rem;color:var(--muted);margin:0 0 0.75rem">证据条目应与 <code>data/knowledge-base.json</code> 中间条目共享同一引用 ID，供 LLM 与用户双向校验。</p>
+        </div>
+      </div>
+
+      <div class="panel" style="flex:1;display:flex;flex-direction:column;min-height:0">
+        <div class="panel-h">证据链</div>
+        <div class="panel-body" style="flex:1;display:flex;flex-direction:column;padding-bottom:0.75rem">
+          <ul class="evidence-list" id="evidenceList"></ul>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-h">导出与确认</div>
+        <div class="panel-body">
+          <div class="review-gate">
+            <label>
+              <input type="checkbox" id="reviewAck" />
+              <span>本人已理解：本结果为辅助分析，不替代专业诊断与学校处置流程。</span>
+            </label>
+          </div>
+          <button type="button" class="btn btn-primary" style="width:100%;margin-top:0.75rem;opacity:0.5" id="exportBtn" disabled>
+            导出报告
+          </button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer-site" style="border-top:none;padding-top:0">
+    <p>
+      布局参考 <a href="https://github.com/pbakaus/impeccable/tree/main/.cursor/skills/frontend-design">frontend-design</a>；
+      科学措辞参考 <a href="knowledge.html">专业知识库</a>（FACS 可靠性、微表情限度、抑郁 AI 伦理、校园监测批判）。
+    </p>
+  </footer>
+
+  <script src="js/site-nav.js"></script>
+  <script src="js/demo-workspace.js"></script>
+</body>
+</html>

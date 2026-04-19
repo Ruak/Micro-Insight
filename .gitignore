@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.local
+
+# Node / frontend
+apps/web/node_modules/
+apps/web/dist/
+apps/web/*.tsbuildinfo
+
+# Runtime & large caches
+runtime_data/
+*.pth.bak
+.huggingface/
+**/.whisper_cache/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log

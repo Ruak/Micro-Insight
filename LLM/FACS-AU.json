@@ -1,0 +1,842 @@
+{
+  "schema_version": "0.1",
+  "description": "基于FACS国际标准的面部动作单元（AU）专业知识库，用于情绪辅助解读与合规校验",
+  "facs_standard_basis": {
+    "system_intro": "面部动作编码系统（Facial Action Coding System, FACS）由Ekman & Friesen于1976年创立，是全球通用的面部行为标准化编码体系，核心原则为「仅描述面部肌肉运动，不直接等同于情绪，情绪解读需结合上下文与多模态证据」",
+    "core_principles": [
+      "AU是可观测的最小面部肌肉运动单元，每个AU对应特定解剖学肌肉",
+      "单一AU无绝对情绪指向性，仅为情绪的面部行为信号",
+      "情绪是生理唤醒、认知评估、环境线索的综合结果，AU仅为辅助参考",
+      "禁止基于AU进行欺骗检测、心理疾病诊断、意图确定性归因"
+    ],
+    "intensity_scoring": {
+      "standard": "FACS采用A-E 5级强度评分：A=微小、B=轻微、C=明显、D=强烈、E=最大",
+      "interpretation_rule": "AU强度越高，对应情绪信号的置信度越高，但仍需结合组合与上下文"
+    }
+  },
+
+  "aus": [
+    {
+      "au_id": "AU1",
+      "facs_standard_name": "Inner Brow Raiser",
+      "chinese_name": "抬起眉毛内角",
+      "anatomical_muscle": "额肌（内侧部，Frontalis, pars medialis）",
+      "appearance_change": "眉头内侧向上、向中间抬起，形成「倒V型」眉形，上眼睑皮肤被牵拉，额头内侧出现横向皱纹",
+      "emotion_association": {
+        "primary_emotions": ["悲伤", "惊讶", "恐惧"],
+        "secondary_states": ["担忧", "困惑", "对事物的兴趣", "痛苦"],
+        "confidence_note": "单一AU1仅为弱情绪信号，需结合其他AU（如AU4/AU5）提升解读置信度"
+      },
+      "possible_interpretations": [
+        "结合上下文，可能参与悲伤、惊讶、恐惧类情绪的面部特征构成",
+        "可出现在专注、困惑、担忧等认知状态的面部表现中"
+      ],
+      "contraindications": [
+        "不可仅凭AU1单独推断情绪、意图或心理状态",
+        "禁止将其直接等同于「说谎」「心虚」等主观归因"
+      ],
+      "safe_professional_template": "检测到AU1（眉毛内角抬起）激活，该动作对应额肌内侧部收缩，仅为面部运动信号，单一AU证据不足以形成确定性情绪解读，需结合上下文与其他AU综合判断。",
+      "safe_user_template": "观察到眉头内侧抬起的面部动作，仅凭这一信号无法确定具体情绪或想法。",
+      "disallowed_claims": [
+        "归因意图",
+        "检测欺骗行为",
+        "心理状态诊断",
+        "确认为某种特定情绪"
+      ]
+    },
+
+    {
+      "au_id": "AU2",
+      "facs_standard_name": "Outer Brow Raiser",
+      "chinese_name": "抬起眉毛外角",
+      "anatomical_muscle": "额肌（外侧部，Frontalis, pars lateralis）",
+      "appearance_change": "眉毛外侧向上抬起，额头外侧出现横向皱纹，眉形整体呈「上扬状」",
+      "emotion_association": {
+        "primary_emotions": ["惊讶", "恐惧"],
+        "secondary_states": ["兴趣", "好奇", "惊讶式疑问"],
+        "confidence_note": "常与AU1协同激活（AU1+2=全眉抬起，典型惊讶信号），单独AU2情绪指向性较弱"
+      },
+      "possible_interpretations": [
+        "结合上下文，可能参与惊讶、恐惧类情绪的面部特征构成",
+        "可出现在好奇、对事物感兴趣的认知状态中"
+      ],
+      "contraindications": [
+        "不可仅凭AU2单独推断情绪或意图",
+        "禁止将其与欺骗、心理异常做关联归因"
+      ],
+      "safe_professional_template": "检测到AU2（眉毛外角抬起）激活，该动作对应额肌外侧部收缩，仅为面部运动信号，单一AU无确定性情绪解读价值，需结合其他AU与上下文综合判断。",
+      "safe_user_template": "观察到眉毛外侧抬起的面部动作，无法仅凭此确定具体情绪。",
+      "disallowed_claims": [
+        "归因意图",
+        "检测欺骗行为",
+        "心理状态诊断"
+      ]
+    },
+
+    {
+      "au_id": "AU4",
+      "facs_standard_name": "Brow Lowerer",
+      "chinese_name": "皱眉",
+      "anatomical_muscle": "皱眉肌（Corrugator supercilii）、降眉肌（Depressor supercilii）",
+      "appearance_change": "眉毛向下、向中间聚拢，眉间形成纵向皱纹，上眼睑皮肤被下拉，眉形呈「皱眉状」",
+      "emotion_association": {
+        "primary_emotions": ["悲伤", "恐惧", "愤怒"],
+        "secondary_states": ["困惑", "专注", "痛苦", "厌恶"],
+        "confidence_note": "是愤怒、悲伤的核心面部信号之一，常与AU7/AU9/AU10协同激活"
+      },
+      "possible_interpretations": [
+        "结合上下文，可能参与悲伤、恐惧、愤怒类情绪的面部特征构成",
+        "可出现在专注解题、困惑等认知状态中"
+      ],
+      "contraindications": [
+        "无充分多模态证据时，不可直接映射为愤怒、敌意",
+        "禁止将其等同于「作弊」「说谎」等意图归因"
+      ],
+      "safe_professional_template": "检测到AU4（皱眉）激活，该动作对应皱眉肌/降眉肌收缩，仅为面部运动信号，需结合上下文与其他AU综合解读，不具备独立诊断性。",
+      "safe_user_template": "观察到皱眉的面部动作，无法仅凭此确定具体情绪或想法。",
+      "disallowed_claims": [
+        "确认存在敌意",
+        "判定说谎",
+        "推断临床心理状态"
+      ]
+    },
+
+    {
+      "au_id": "AU5",
+      "facs_standard_name": "Upper Lid Raiser",
+      "chinese_name": "上眼睑上升",
+      "anatomical_muscle": "上睑提肌（Levator palpebrae superioris）、睑板肌（Müller's muscle）",
+      "appearance_change": "上眼睑向上抬起，眼球暴露面积增大，眼白（巩膜）可见度提升，呈现「瞪大眼」状态",
+      "emotion_association": {
+        "primary_emotions": ["惊讶", "恐惧", "愤怒", "兴趣"],
+        "secondary_states": ["警觉", "注意力高度集中", "惊吓"],
+        "confidence_note": "是惊讶、恐惧的核心面部信号，常与AU1/AU2/AU4协同激活"
+      },
+      "possible_interpretations": [
+        "结合上下文，可能参与惊讶、恐惧、愤怒、兴趣类情绪的面部特征构成",
+        "可出现在警觉、高度专注的状态中"
+      ],
+      "contraindications": [
+        "不可仅凭AU5单独推断情绪，需排除生理睁眼（如光线变化）干扰",
+        "禁止将其与欺骗、心理异常做关联归因"
+      ],
+      "safe_professional_template": "检测到AU5（上眼睑上升）激活，该动作对应上睑提肌收缩，仅为面部运动信号，需结合上下文与其他AU综合解读，排除生理干扰后可作为情绪辅助参考。",
+      "safe_user_template": "观察到眼睛瞪大的面部动作，无法仅凭此确定具体情绪。",
+      "disallowed_claims": [
+        "归因意图",
+        "检测欺骗行为",
+        "心理状态诊断"
+      ]
+    },
+
+    {
+      "au_id": "AU6",
+      "facs_standard_name": "Cheek Raiser",
+      "chinese_name": "脸颊提升",
+      "anatomical_muscle": "眼轮匝肌（眶部，Orbicularis oculi, pars orbitalis）",
+      "appearance_change": "脸颊向上、向太阳穴方向抬起，眼周皮肤收紧，眼角出现「鱼尾纹」，下眼睑向上挤压，眼裂变小",
+      "emotion_association": {
+        "primary_emotions": ["快乐", "愉悦", "幸福"],
+        "secondary_states": ["真诚微笑", "积极情绪"],
+        "confidence_note": "是杜乡微笑（Duchenne Smile，真实愉悦）的核心AU，必须与AU12协同激活才具备强情绪指向性"
+      },
+      "possible_interpretations": [
+        "与AU12协同激活时，是真实愉悦、快乐情绪的典型面部信号",
+        "单独AU6可出现在疼痛、用力等生理状态中，无情绪指向性"
+      ],
+      "contraindications": [
+        "不得将单独AU6视为真实愉悦情绪的证明",
+        "禁止将其作为「真诚」「诚实」的判定依据"
+      ],
+      "safe_professional_template": "检测到AU6（脸颊提升）激活，该动作对应眼轮匝肌眶部收缩，仅当与AU12协同激活时，可作为类积极情绪的辅助参考，单一AU无情绪诊断价值。",
+      "safe_user_template": "观察到眼周、脸颊收紧的面部动作，无法仅凭此确定真实情绪。",
+      "disallowed_claims": [
+        "确认真实情绪",
+        "检测欺骗行为",
+        "判定真诚度"
+      ]
+    },
+
+    {
+      "au_id": "AU7",
+      "facs_standard_name": "Lid Tightener",
+      "chinese_name": "眼睑收紧",
+      "anatomical_muscle": "眼轮匝肌（睑部，Orbicularis oculi, pars palpebralis）",
+      "appearance_change": "上下眼睑收紧，眼裂变窄，眼周皮肤紧绷，无明显鱼尾纹（区别于AU6）",
+      "emotion_association": {
+        "primary_emotions": ["恐惧", "愤怒"],
+        "secondary_states": ["困惑", "专注", "威胁", "紧张"],
+        "confidence_note": "常与AU4协同激活，构成愤怒、恐惧的面部特征"
+      },
+      "possible_interpretations": [
+        "结合上下文，可能参与恐惧、愤怒类情绪的面部特征构成",
+        "可出现在专注、紧张、困惑的状态中"
+      ],
+      "contraindications": [
+        "不可仅凭AU7单独推断情绪，需排除生理眨眼、眯眼干扰",
+        "禁止将其与欺骗、心理异常做关联归因"
+      ],
+      "safe_professional_template": "检测到AU7（眼睑收紧）激活，该动作对应眼轮匝肌睑部收缩，仅为面部运动信号，需结合上下文与其他AU综合解读。",
+      "safe_user_template": "观察到眼睑收紧的面部动作，无法仅凭此确定具体情绪。",
+      "disallowed_claims": [
+        "归因意图",
+        "检测欺骗行为",
+        "心理状态诊断"
+      ]
+    },
+
+    {
+      "au_id": "AU9",
+      "facs_standard_name": "Nose Wrinkler",
+      "chinese_name": "鼻子皱起",
+      "anatomical_muscle": "提上唇鼻翼肌（Levator labii superioris alaeque nasi）",
+      "appearance_change": "鼻翼向上、向中间皱起，鼻梁出现横向皱纹，上唇被向上牵拉，鼻唇沟加深",
+      "emotion_association": {
+        "primary_emotions": ["厌恶", "恶心", "反感"],
+        "secondary_states": ["轻蔑", "嫌弃", "不适"],
+        "confidence_note": "是厌恶情绪的核心面部信号，常与AU10协同激活"
+      },
+      "possible_interpretations": [
+        "结合上下文，是厌恶、反感、恶心类情绪的典型面部信号",
+        "可出现在闻到异味、接触不适刺激的生理反应中"
+      ],
+      "contraindications": [
+        "不可仅凭AU9单独推断情绪，需排除生理过敏、鼻部不适干扰",
+        "禁止将其与欺骗、心理异常做关联归因"
+      ],
+      "safe_professional_template": "检测到AU9（鼻子皱起）激活，该动作对应提上唇鼻翼肌收缩，可作为厌恶类情绪的辅助参考，需结合上下文排除生理干扰。",
+      "safe_user_template": "观察到鼻子皱起的面部动作，大概率是对事物产生反感，但需结合具体场景判断。",
+      "disallowed_claims": [
+        "归因意图",
+        "检测欺骗行为",
+        "心理状态诊断"
+      ]
+    },
+
+    {
+      "au_id": "AU10",
+      "facs_standard_name": "Upper Lip Raiser",
+      "chinese_name": "上唇抬起",
+      "anatomical_muscle": "提上唇肌（Levator labii superioris）、眶下肌（Levator labii superioris, infraorbital head）",
+      "appearance_change": "上唇向上抬起，暴露上排牙齿，鼻唇沟加深，鼻翼被向上牵拉，常与AU9协同出现",
+      "emotion_association": {
+        "primary_emotions": ["厌恶", "轻蔑", "愤怒"],
+        "secondary_states": ["嫌弃", "不屑", "反感"],
+        "confidence_note": "常与AU9协同激活，构成厌恶情绪的完整面部特征"
+      },
+      "possible_interpretations": [
+        "结合上下文，可能参与厌恶、轻蔑、愤怒类情绪的面部特征构成",
+        "可出现在闻到异味、接触不适刺激的生理反应中"
+      ],
+      "contraindications": [
+        "不可仅凭AU10单独推断情绪，需排除生理龇牙、面部动作干扰",
+        "禁止将其与欺骗、心理异常做关联归因"
+      ],
+      "safe_professional_template": "检测到AU10（上唇抬起）激活，该动作对应提上唇肌收缩，可作为厌恶、轻蔑类情绪的辅助参考，需结合上下文与其他AU综合判断。",
+      "safe_user_template": "观察到上唇抬起的面部动作，可能是反感、不屑的表现，需结合具体场景判断。",
+      "disallowed_claims": [
+        "归因意图",
+        "检测欺骗行为",
+        "心理状态诊断"
+      ]
+    },
+
+    {
+    "au_id": "AU12",
+    "facs_standard_name": "Lip Corner Puller",
+    "chinese_name": "拉动嘴角",
+    "anatomical_muscle": "颧大肌（Zygomaticus major）",
+    "appearance_change": "嘴角向两侧上方牵拉，呈现微笑状，鼻唇沟加深，脸颊向上抬起",
+    "emotion_association": {
+      "primary_emotions": ["快乐", "愉悦", "轻蔑"],
+      "secondary_states": ["社交微笑", "友好", "积极情绪"],
+      "confidence_note": "可被刻意控制（社交假笑），仅与AU6协同激活时为真实愉悦的杜乡微笑"
+    },
+    "possible_interpretations": [
+      "可构成类微笑的面部模式，对应真实愉悦或社交性微笑",
+      "单侧激活时可参与轻蔑情绪的面部特征构成"
+    ],
+    "contraindications": [
+      "不得等同于诚实、舒适或真实愉悦感",
+      "禁止将其作为「真诚」「无欺骗」的判定依据"
+    ],
+    "safe_professional_template": "检测到AU12（拉动嘴角）激活，对应颧大肌收缩，仅为面部运动信号，无独立情绪诊断价值，需结合其他AU与上下文综合判断。",
+    "safe_user_template": "观察到嘴角抬起的微笑动作，无法直接反映真实内心状态。",
+    "disallowed_claims": [
+      "推断诚实性",
+      "确认隐藏心理状态",
+      "确认真实愉悦"
+    ]
+  },
+
+
+  {
+    "au_id": "AU14",
+    "facs_standard_name": "Dimpler",
+    "chinese_name": "收紧嘴角",
+    "anatomical_muscle": "颊肌（Buccinator）",
+    "appearance_change": "嘴角向两侧横向收紧，形成酒窝状凹陷，唇形变窄，嘴角无明显上抬",
+    "emotion_association": {
+      "primary_emotions": ["轻蔑", "无聊"],
+      "secondary_states": ["克制", "隐忍", "紧张"],
+      "confidence_note": "单侧激活时为轻蔑情绪的典型信号，双侧激活情绪指向性较弱"
+    },
+    "possible_interpretations": [
+      "单侧激活时，可作为轻蔑情绪的面部信号",
+      "双侧激活可出现在情绪克制、无聊的状态中"
+    ],
+    "contraindications": [
+      "无充分证据时，不得过度解读为情绪压抑或轻蔑",
+      "禁止将其与欺骗、心理异常做关联归因"
+    ],
+    "safe_professional_template": "检测到AU14（收紧嘴角）激活，对应颊肌收缩，仅为面部运动信号，解读需结合单侧/双侧特征与上下文综合判断。",
+    "safe_user_template": "观察到嘴部周围收紧的动作，无法仅凭此确定具体情绪。",
+    "disallowed_claims": [
+      "确认存在轻蔑",
+      "确认存在情绪压抑",
+      "检测欺骗行为"
+    ]
+  },
+
+  {
+    "au_id": "AU15",
+    "facs_standard_name": "Lip Corner Depressor",
+    "chinese_name": "嘴角向下",
+    "anatomical_muscle": "口角降肌（Depressor anguli oris）",
+    "appearance_change": "嘴角向两侧下方牵拉，呈现「撇嘴」状，下唇被下拉，唇形呈倒U型",
+    "emotion_association": {
+      "primary_emotions": ["悲伤", "厌恶", "困惑"],
+      "secondary_states": ["沮丧", "不满", "失望"],
+      "confidence_note": "是悲伤、沮丧情绪的核心面部信号，常与AU17协同激活"
+    },
+    "possible_interpretations": [
+      "结合上下文，可参与悲伤、厌恶、困惑类情绪的面部特征构成",
+      "可出现在沮丧、不满的状态中"
+    ],
+    "contraindications": [
+      "不可仅凭AU15单独推断情绪，需排除面部动作干扰",
+      "禁止将其与欺骗、心理异常做关联归因"
+    ],
+    "safe_professional_template": "检测到AU15（嘴角向下）激活，对应口角降肌收缩，仅为面部运动信号，需结合上下文与其他AU综合解读。",
+    "safe_user_template": "观察到嘴角向下的撇嘴动作，可能是悲伤、不满的表现，需结合场景判断。",
+    "disallowed_claims": [
+      "归因意图",
+      "检测欺骗行为",
+      "心理状态诊断"
+    ]
+  },
+
+  
+  {
+    "au_id": "AU17",
+    "facs_standard_name": "Chin Raiser",
+    "chinese_name": "下唇抬起",
+    "anatomical_muscle": "颏肌 (Mentalis)",
+    "appearance_change": "下唇向上抬起并向前撅起，下巴出现皱纹。",
+    "emotion_association": {
+      "primary_emotions": ["悲伤", "犹豫"],
+      "secondary_states": ["不确定", "担忧"],
+      "confidence_note": "文档指出AU17常伴随AU15出现。"
+    },
+    "possible_interpretations": [
+      "结合上下文，可参与悲伤、犹豫类情绪的面部特征构成"
+    ],
+    "contraindications": [
+      "不可仅凭AU17单独推断情绪"
+    ],
+    "safe_professional_template": "检测到AU17（下唇抬起）激活，对应颏肌收缩，仅为面部运动信号，需结合上下文与其他AU综合解读。",
+    "safe_user_template": "观察到下唇抬起的噘嘴动作，无法仅凭此确定具体情绪。",
+    "disallowed_claims": [
+      "归因意图",
+      "检测欺骗行为"
+    ]
+  },
+
+
+
+  {
+    "au_id": "AU20",
+    "facs_standard_name": "Lip Stretcher",
+    "chinese_name": "嘴角拉伸",
+    "anatomical_muscle": "笑肌（Risorius）、颈阔肌（Platysma）",
+    "appearance_change": "嘴角向两侧水平拉伸，唇形变平、变窄，呈现「咧嘴」状，口裂横向拉长",
+    "emotion_association": {
+      "primary_emotions": ["恐惧", "紧张"],
+      "secondary_states": ["焦虑", "压力", "痛苦"],
+      "confidence_note": "是恐惧情绪的核心面部信号，常与AU1/AU2/AU5协同激活"
+    },
+    "possible_interpretations": [
+      "结合上下文，是恐惧、紧张类情绪的典型面部信号",
+      "可出现在焦虑、高压的状态中"
+    ],
+    "contraindications": [
+      "不可仅凭AU20单独推断情绪，需排除面部动作干扰",
+      "禁止将其与欺骗、心理异常做关联归因"
+    ],
+    "safe_professional_template": "检测到AU20（嘴角拉伸）激活，对应笑肌与颈阔肌收缩，仅为面部运动信号，可作为恐惧类情绪的辅助参考，需结合其他AU综合判断。",
+    "safe_user_template": "观察到嘴角向两侧拉伸的咧嘴动作，大概率是紧张、恐惧的表现，需结合场景判断。",
+    "disallowed_claims": [
+      "归因意图",
+      "检测欺骗行为",
+      "心理状态诊断"
+    ]
+  },
+
+  {
+    "au_id": "AU23",
+    "facs_standard_name": "Lip Tightener",
+    "chinese_name": "收紧嘴唇",
+    "anatomical_muscle": "口轮匝肌（Orbicularis oris）",
+    "appearance_change": "嘴唇向中间收紧，唇形变薄、变平，口裂缩小，唇周皮肤紧绷",
+    "emotion_association": {
+      "primary_emotions": ["愤怒", "困惑", "无聊"],
+      "secondary_states": ["克制", "隐忍", "紧张"],
+      "confidence_note": "常与AU4/AU7协同激活，构成愤怒、克制的面部特征"
+    },
+    "possible_interpretations": [
+      "结合上下文，可参与愤怒、困惑、无聊类情绪的面部特征构成",
+      "可出现在情绪克制、隐忍的状态中"
+    ],
+    "contraindications": [
+      "不可仅凭AU23单独推断情绪，需排除生理抿嘴干扰",
+      "禁止将其与欺骗、心理异常做关联归因"
+    ],
+    "safe_professional_template": "检测到AU23（收紧嘴唇）激活，对应口轮匝肌收缩，仅为面部运动信号，需结合上下文与其他AU综合解读。",
+    "safe_user_template": "观察到嘴唇收紧的抿嘴动作，无法仅凭此确定具体情绪。",
+    "disallowed_claims": [
+      "归因意图",
+      "检测欺骗行为",
+      "心理状态诊断"
+    ]
+  },
+
+
+  {
+  "au_id": "AU25",
+  "facs_standard_name": "Lips Part",
+  "chinese_name": "嘴唇分开",
+  "anatomical_muscle": "下颌降肌、二腹肌",
+  "appearance_change": "上下唇自然分离，嘴巴轻微张开",
+  "emotion_association": {
+    "primary_emotions": ["惊讶", "放松", "呼吸"],
+    "secondary_states": ["疲惫", "专注", "无防备"],
+    "confidence_note": "常作为惊讶、放松的伴随动作，无独立情绪指向"
+    }
+  },
+
+
+
+  {
+    "au_id": "AU26",
+    "facs_standard_name": "Jaw Drop",
+    "chinese_name": "下颌下垂",
+    "anatomical_muscle": "下颌降肌 (Muscle of mandible depression)",
+    "appearance_change": "下颌自然向下，嘴巴大幅张开，无唇部肌肉紧张。",
+    "emotion_association": {
+      "primary_emotions": ["惊讶", "惊吓"],
+      "secondary_states": ["意外", "无防备"],
+      "confidence_note": "文档指出AU26单独出现多表示惊讶，且是肌肉放松导致的。"
+    },
+    "possible_interpretations": [
+      "结合上下文，是惊讶、惊吓类情绪的典型面部信号"
+    ],
+    "contraindications": [
+      "不可仅凭AU26单独推断情绪，需排除生理性张嘴"
+    ],
+    "safe_professional_template": "检测到AU26（下颌下垂）激活，对应下颌降肌运动，是惊讶情绪的典型辅助参考信号。",
+    "safe_user_template": "观察到嘴巴自然张开的动作，可能代表惊讶或意外。",
+    "disallowed_claims": [
+      "归因意图",
+      "检测欺骗行为"
+    ]
+  },
+
+  {
+  "au_id": "AU28",
+  "facs_standard_name": "Lip Suck",
+  "chinese_name": "吸唇",
+  "anatomical_muscle": "口轮匝肌 (Orbicularis oris)",
+  "appearance_change": "嘴唇向口腔内部收缩，呈现被吸入两排牙齿之间的状态，嘴唇表面变平或内陷。",
+  "emotion_association": {
+    "primary_emotions": ["焦虑", "紧张"],
+    "secondary_states": ["压抑", "犹豫", "自我安抚"],
+    "confidence_note": "文档指出AU28通常与负面情绪或试图控制情绪有关，是一种典型的自我安抚行为。"
+  },
+  "possible_interpretations": [
+    "结合上下文，是个体感到压力、不安或试图抑制言语/情绪的信号"
+  ],
+  "contraindications": [
+    "需排除进食、咀嚼或发音时的正常嘴唇动作",
+    "不可仅凭此动作断定撒谎，尽管它常出现在高认知负荷时刻"
+  ],
+  "safe_professional_template": "检测到AU28（吸唇）激活，对应口轮匝肌收缩，通常指示焦虑、压抑或自我安抚的心理状态。",
+  "safe_user_template": "观察到嘴唇向内吸的动作，这可能表示当事人感到紧张、焦虑或正在犹豫。",
+  "disallowed_claims": [
+    "归因意图",
+    "检测欺骗行为"
+  ]
+},
+
+{
+  "au_id": "AU45",
+  "facs_standard_name": "Blink",
+  "chinese_name": "眨眼",
+  "anatomical_muscle": "眼轮匝肌 - 睑部 (Orbicularis oculi, pars palpebralis)",
+  "appearance_change": "上眼睑和下眼睑闭合，遮挡瞳孔，随后迅速睁开。",
+  "emotion_association": {
+    "primary_emotions": ["中性/生理反应"],
+    "secondary_states": ["认知负荷", "压力", "疲劳"],
+    "confidence_note": "文档指出眨眼频率增加通常与高认知负荷或压力相关，而单次眨眼多为生理湿润眼球需求。"
+  },
+  "possible_interpretations": [
+    "结合上下文，高频眨眼可能暗示思维活跃、紧张或试图处理复杂信息"
+  ],
+  "contraindications": [
+    "必须区分生理性眨眼（保持眼球湿润）与情绪性眨眼",
+    "不可仅凭眨眼推断特定情绪，需结合其他AU分析"
+  ],
+  "safe_professional_template": "检测到AU45（眨眼）动作，对应眼轮匝肌睑部运动。若频率显著高于基线，可能提示认知负荷增加或心理压力。",
+  "safe_user_template": "观察到眨眼动作。如果眨眼非常频繁，可能代表对方正在思考难题或感到有些紧张。",
+  "disallowed_claims": [
+    "归因意图",
+    "检测欺骗行为"
+  ]
+}
+
+],
+
+
+
+  "patterns": [
+    {
+      "pattern_id": "P001",
+      "facs_standard_name": "Duchenne Smile Pattern",
+      "chinese_name": "杜乡微笑模式（真实愉悦）",
+      "required_aus": ["AU6", "AU12"],
+      "optional_aus": ["AU25"],
+      "temporal_constraints": "短片段内出现同步、对称的协同激活峰值，动作自然无刻意感",
+      "emotion_association": {
+        "primary_emotion": "真实快乐、愉悦、幸福",
+        "confidence_level": "高（FACS学界公认的真实积极情绪核心模式）",
+        "note": "区别于仅AU12的社交假笑，AU6是无法刻意控制的真实情绪信号"
+      },
+      "candidate_interpretation": "真实类积极情感的面部信号",
+      "confidence_rule": "高置信度辅助参考（非诊断性）",
+      "review_note": "使用谨慎表述，仅可描述为「类真实愉悦信号」，禁止就情绪真诚度做出绝对断言。"
+    },
+    {
+      "pattern_id": "P002",
+      "facs_standard_name": "Upper Face Tension Pattern",
+      "chinese_name": "面部上部混合紧张模式",
+      "required_aus": ["AU1", "AU4"],
+      "optional_aus": ["AU5"],
+      "temporal_constraints": "面部上部协同激活或快速连续激活，动作不对称或矛盾",
+      "emotion_association": {
+        "primary_emotions": ["悲伤", "担忧", "焦虑", "困惑"],
+        "confidence_level": "中（依赖上下文）",
+        "note": "上脸矛盾运动（抬眉+皱眉）是认知冲突、情绪矛盾的典型信号"
+      },
+      "candidate_interpretation": "类紧张、担忧、焦虑的面部信号",
+      "confidence_rule": "弱参考性结论（高度依赖上下文）",
+      "review_note": "无佐证证据时，不得简化为单一情绪标签，需强调上下文依赖性。"
+    },
+    {
+      "pattern_id": "P003",
+      "facs_standard_name": "Surprise Pattern",
+      "chinese_name": "惊讶情绪模式",
+      "required_aus": ["AU1", "AU2", "AU5"],
+      "optional_aus": ["AU25", "AU26"],
+      "temporal_constraints": "三AU同步快速激活，动作短暂（通常<1秒），随后快速恢复",
+      "emotion_association": {
+        "primary_emotion": "惊讶、惊吓、意外",
+        "confidence_level": "高（FACS学界公认的惊讶核心模式）",
+        "note": "全眉抬起+上眼睑上升是惊讶情绪的标志性面部特征"
+      },
+      "candidate_interpretation": "类惊讶、意外的面部信号",
+      "confidence_rule": "高置信度辅助参考（非诊断性）",
+      "review_note": "需排除刻意模仿、生理睁眼干扰，仅可描述为「类惊讶信号」。"
+    },
+    {
+      "pattern_id": "P004",
+      "facs_standard_name": "Anger Pattern",
+      "chinese_name": "愤怒情绪模式",
+      "required_aus": ["AU4", "AU5", "AU7"],
+      "optional_aus": ["AU23"],
+      "temporal_constraints": "三AU同步激活，动作持续时间长，面部张力高",
+      "emotion_association": {
+        "primary_emotion": "愤怒、敌意、不满",
+        "confidence_level": "高（FACS学界公认的愤怒核心模式）",
+        "note": "皱眉+瞪眼+眼睑收紧是愤怒情绪的标志性面部特征"
+      },
+      "candidate_interpretation": "类愤怒、敌意的面部信号",
+      "confidence_rule": "高置信度辅助参考（非诊断性）",
+      "review_note": "需结合场景上下文，禁止直接归因「攻击意图」「说谎」。"
+    },
+    {
+      "pattern_id": "P005",
+      "facs_standard_name": "Disgust Pattern",
+      "chinese_name": "厌恶情绪模式",
+      "required_aus": ["AU9", "AU10"],
+      "optional_aus": ["AU17"],
+      "temporal_constraints": "两AU同步激活，动作明显，鼻唇沟加深",
+      "emotion_association": {
+        "primary_emotion": "厌恶、恶心、反感、轻蔑",
+        "confidence_level": "高（FACS学界公认的厌恶核心模式）",
+        "note": "鼻子皱起+上唇抬起是厌恶情绪的标志性面部特征"
+      },
+      "candidate_interpretation": "类厌恶、反感的面部信号",
+      "confidence_rule": "高置信度辅助参考（非诊断性）",
+      "review_note": "需排除生理不适、鼻部过敏干扰，仅可描述为「类厌恶信号」。"
+    },
+
+   
+{
+  "pattern_id": "P006",
+  "facs_standard_name": "Fear Pattern (AU1+2+4)",
+  "chinese_name": "恐惧情绪模式（AU1-2-4组合）",
+  "required_aus": ["AU1", "AU2", "AU4"],
+  "optional_aus": ["AU5", "AU20"],
+  "temporal_constraints": "三AU同步激活，额头形成波浪状皱纹，动作持续时间与恐惧刺激匹配",
+  "emotion_association": {
+    "primary_emotion": "恐惧、害怕、焦虑",
+    "confidence_level": "高（FACS学界公认的恐惧核心模式）",
+    "note": "通过额头中央的波浪状皱纹识别，是恐惧情绪的标志性面部特征"
+  },
+  "candidate_interpretation": "类恐惧、焦虑的面部信号",
+  "confidence_rule": "高置信度辅助参考（非诊断性）",
+  "review_note": "需结合场景上下文，禁止直接归因「说谎」「心虚」等意图。"
+},
+{
+  "pattern_id": "P007",
+  "facs_standard_name": "Surprise Pattern (AU1+2)",
+  "chinese_name": "惊奇情绪模式（AU1-2组合）",
+  "required_aus": ["AU1", "AU2"],
+  "optional_aus": ["AU5", "AU25", "AU26"],
+  "temporal_constraints": "两AU同步激活，额头形成平滑横向皱纹，动作短暂（通常<1秒）",
+  "emotion_association": {
+    "primary_emotion": "惊奇、惊讶、意外",
+    "confidence_level": "高（FACS学界公认的惊奇核心模式）",
+    "note": "通过额头的平滑皱纹判断，全眉抬起是惊奇情绪的典型特征"
+  },
+  "candidate_interpretation": "类惊奇、意外的面部信号",
+  "confidence_rule": "高置信度辅助参考（非诊断性）",
+  "review_note": "需排除刻意模仿、生理睁眼干扰，仅可描述为「类惊奇信号」。"
+},
+{
+  "pattern_id": "P008",
+  "facs_standard_name": "Sadness Pattern (AU1+4)",
+  "chinese_name": "悲伤情绪模式（AU1-4组合）",
+  "required_aus": ["AU1", "AU4"],
+  "optional_aus": ["AU15", "AU17"],
+  "temporal_constraints": "两AU协同激活，额头中央形成波浪状皱纹，眉毛聚拢",
+  "emotion_association": {
+    "primary_emotion": "悲伤、难过、沮丧",
+    "confidence_level": "中（依赖上下文）",
+    "note": "通过额头中央的波浪形皱纹、眉毛聚拢识别，是悲伤情绪的核心面部信号"
+  },
+  "candidate_interpretation": "类悲伤、沮丧的面部信号",
+  "confidence_rule": "中置信度辅助参考（依赖上下文）",
+  "review_note": "无佐证证据时，不得简化为单一情绪标签，需强调上下文依赖性。"
+},
+{
+  "pattern_id": "P009",
+  "facs_standard_name": "Anger Pattern (AU4+5)",
+  "chinese_name": "愤怒情绪模式（AU4-5组合）",
+  "required_aus": ["AU4", "AU5"],
+  "optional_aus": ["AU7", "AU23"],
+  "temporal_constraints": "两AU同步激活，面部张力高，动作持续时间长",
+  "emotion_association": {
+    "primary_emotion": "愤怒、敌意、不满",
+    "confidence_level": "高（FACS学界公认的愤怒核心简化模式）",
+    "note": "皱眉+瞪眼是愤怒情绪的标志性简化特征，常伴随眼睑收紧"
+  },
+  "candidate_interpretation": "类愤怒、敌意的面部信号",
+  "confidence_rule": "高置信度辅助参考（非诊断性）",
+  "review_note": "需结合场景上下文，禁止直接归因「攻击意图」「说谎」。"
+},
+{
+  "pattern_id": "P010",
+  "facs_standard_name": "Duchenne Smile Pattern (AU6+12)",
+  "chinese_name": "杜乡微笑模式（AU6-12组合，真实愉悦）",
+  "required_aus": ["AU6", "AU12"],
+  "optional_aus": ["AU25"],
+  "temporal_constraints": "两AU同步、对称激活，脸颊抬高形成眼周皱纹，动作自然无刻意感",
+  "emotion_association": {
+    "primary_emotion": "开心、快乐、真实愉悦",
+    "confidence_level": "高（FACS学界公认的真实积极情绪核心模式）",
+    "note": "通过脸颊抬高引起的眼周皱纹识别，即「杜乡式微笑」，区别于仅AU12的社交假笑"
+  },
+  "candidate_interpretation": "真实类积极情感的面部信号",
+  "confidence_rule": "高置信度辅助参考（非诊断性）",
+  "review_note": "使用谨慎表述，仅可描述为「类真实愉悦信号」，禁止就情绪真诚度做出绝对断言。"
+},
+{
+  "pattern_id": "P011",
+  "facs_standard_name": "Disgust Pattern (AU10+25)",
+  "chinese_name": "厌恶情绪模式（AU10-25组合）",
+  "required_aus": ["AU10", "AU25"],
+  "optional_aus": ["AU9"],
+  "temporal_constraints": "两AU同步激活，AU10强度高时伴随AU25双唇分开，鼻唇沟加深",
+  "emotion_association": {
+    "primary_emotion": "厌恶、恶心、反感",
+    "confidence_level": "高（FACS学界公认的厌恶核心模式）",
+    "note": "AU10上唇抬起强度大时，伴随AU25双唇分开，是厌恶情绪的典型特征"
+  },
+  "candidate_interpretation": "类厌恶、反感的面部信号",
+  "confidence_rule": "高置信度辅助参考（非诊断性）",
+  "review_note": "需排除生理不适、龇牙干扰，仅可描述为「类厌恶信号」。"
+},
+{
+  "pattern_id": "P012",
+  "facs_standard_name": "Confusion Pattern (AU18+23)",
+  "chinese_name": "困惑情绪模式（AU18-23组合）",
+  "required_aus": ["AU18", "AU23"],
+  "optional_aus": ["AU4"],
+  "temporal_constraints": "两AU顺序激活：AU18噘嘴向外拉，随后AU23收紧嘴唇，动作连贯",
+  "emotion_association": {
+    "primary_emotion": "困惑、犹豫、不确定",
+    "confidence_level": "中（依赖上下文）",
+    "note": "AU18通常表示困惑，嘴唇向外拉（AU18）后变紧（AU23），是困惑状态的典型特征"
+  },
+  "candidate_interpretation": "类困惑、犹豫的面部信号",
+  "confidence_rule": "中置信度辅助参考（依赖上下文）",
+  "review_note": "无佐证证据时，不得简化为单一情绪标签，需强调上下文依赖性。"
+},
+{
+  "pattern_id": "P013",
+  "facs_standard_name": "Lip Tension Pattern (AU23+24)",
+  "chinese_name": "唇部紧张模式（AU23-24组合）",
+  "required_aus": ["AU23", "AU24"],
+  "optional_aus": [],
+  "temporal_constraints": "两AU协同激活：嘴唇被推在一起（AU24）并拧紧（AU23），唇形变薄紧绷",
+  "emotion_association": {
+    "primary_emotions": ["克制、隐忍、紧张、不满"],
+    "confidence_level": "中（依赖上下文）",
+    "note": "唇部运动最难编码，AU23+AU24组合是唇部高度紧张、情绪克制的典型特征"
+  },
+  "candidate_interpretation": "类唇部紧张、情绪克制的面部信号",
+  "confidence_rule": "中置信度辅助参考（依赖上下文）",
+  "review_note": "无佐证证据时，不得过度解读为特定情绪，需结合上下文综合判断。"
+},
+{
+    "pattern_id": "P014",
+    "facs_standard_name": "Embarrassed Smile Pattern",
+    "chinese_name": "尴尬的笑模式",
+    "required_aus": ["AU12", "AU16"],
+    "optional_aus": [],
+    "temporal_constraints": "AU12与AU16同步激活，嘴角呈现矛盾的上扬（试图微笑）与下拉（负面情绪）。",
+    "emotion_association": {
+      "primary_emotion": "尴尬",
+      "confidence_level": "高（基于文档经验）",
+      "note": "文档核心模式：试图用微笑掩饰（AU12），但下唇下拉（AU16）暴露了负面情绪。"
+    },
+    "candidate_interpretation": "类尴尬、掩饰的面部信号",
+    "confidence_rule": "高置信度辅助参考",
+    "review_note": "需结合场景判断是否为社交性掩饰行为。"
+  },
+  {
+    "pattern_id": "P015",
+    "facs_standard_name": "Fear Pattern (AU5+20)",
+    "chinese_name": "恐惧情绪模式（AU5-20组合）",
+    "required_aus": ["AU5", "AU20"],
+    "optional_aus": [],
+    "temporal_constraints": "AU5（瞪眼）与AU20（嘴角拉伸）同步激活。",
+    "emotion_association": {
+      "primary_emotion": "恐惧",
+      "confidence_level": "高",
+      "note": "文档指出此组合即使没有其他AU，也能表达恐惧。"
+    },
+    "candidate_interpretation": "类恐惧、惊吓的面部信号",
+    "confidence_rule": "高置信度辅助参考",
+    "review_note": "需排除生理性张大嘴或刻意模仿。"
+  },
+  {
+    "pattern_id": "P016",
+    "facs_standard_name": "Contempt Pattern (AU12+14)",
+    "chinese_name": "轻蔑情绪模式（AU12-14组合）",
+    "required_aus": ["AU12", "AU14"],
+    "optional_aus": [],
+    "temporal_constraints": "单侧面部激活，嘴角上扬（AU12）同时嘴角收紧/凹陷（AU14）。",
+    "emotion_association": {
+      "primary_emotion": "轻蔑",
+      "confidence_level": "高",
+      "note": "文档纠正：轻蔑必须是单边嘴角上扬同时单边收紧（酒窝状），而非单纯的单边微笑。"
+    },
+    "candidate_interpretation": "类轻蔑、不屑的面部信号",
+    "confidence_rule": "高置信度辅助参考",
+    "review_note": "需确认是否为单侧激活，排除不对称的微笑。"
+  },
+  {
+    "pattern_id": "P017",
+    "facs_standard_name": "Disappointment Pattern",
+    "chinese_name": "失望情绪模式",
+    "required_aus": ["AU1", "AU4"],
+    "optional_aus": [],
+    "temporal_constraints": "AU1与AU4以1-2秒的速度快速出现并消失（区别于悲伤的持久）。",
+    "emotion_association": {
+      "primary_emotion": "失望",
+      "confidence_level": "中",
+      "note": "文档特定时序模式：快速的眉部动作代表失望。"
+    },
+    "candidate_interpretation": "类失望、受挫的面部信号",
+    "confidence_rule": "中置信度辅助参考",
+    "review_note": "需结合时序特征判断，避免误判为悲伤或困惑。"
+  },
+  {
+    "pattern_id": "P018",
+    "facs_standard_name": "Anger Control Pattern",
+    "chinese_name": "愤怒控制模式",
+    "required_aus": ["AU4", "AU7"],
+    "optional_aus": ["AU23"],
+    "temporal_constraints": "AU4（皱眉）与AU7（眼睑收紧）协同激活，可能伴随AU23（抿嘴）。",
+    "emotion_association": {
+      "primary_emotion": "压抑的愤怒",
+      "confidence_level": "中",
+      "note": "文档指出AU7单独出现可能是轻微厌烦或控制住的愤怒。"
+    },
+    "candidate_interpretation": "类压抑、克制愤怒的面部信号",
+    "confidence_rule": "中置信度辅助参考",
+    "review_note": "需结合上下文判断是否为情绪压抑。"
+  },
+  {
+    "pattern_id": "P019",
+    "facs_standard_name": "Denial Pattern",
+    "chinese_name": "否定情绪模式",
+    "required_aus": ["AU15", "AU17"],
+    "optional_aus": [],
+    "temporal_constraints": "AU15（嘴角向下）与AU17（下巴抬起）同步激活。",
+    "emotion_association": {
+      "primary_emotion": "否定",
+      "confidence_level": "中",
+      "note": "文档指出此组合代表否定或不相信。"
+    },
+    "candidate_interpretation": "类否定、拒绝的面部信号",
+    "confidence_rule": "中置信度辅助参考",
+    "review_note": "需排除生理性噘嘴动作。"
+  }
+
+
+    
+  ],
+  "forbidden_claims": [
+    "受试者正在说谎",
+    "此特征证明存在欺骗行为",
+    "此特征可确凿揭示行为意图",
+    "此特征表明存在精神障碍/心理疾病",
+    "此特征确认存在隐藏情绪",
+    "仅凭AU即可判定真实情绪",
+    "AU可作为心理诊断的依据",
+    "AU可用于欺骗检测"
+  ],
+  "uncertainty_templates": [
+    "观测到的面部信号具有局限性，解读时需保持谨慎。",
+    "该模式仅具参考性，不具备结论性，不可作为独立判定依据。",
+    "视频质量、动作时序、场景上下文及生理干扰均可能影响结果的可靠性。",
+    "单一AU无情绪指向性，仅组合模式可作为概率性参考。"
+  ],
+  "review_templates": [
+    "建议在得出实际结论前进行人工复核，结合上下文与多模态证据综合判断。",
+    "此输出仅作为辅助证据，不得作为独立判定依据。",
+    "需排除生理干扰（如光线、遮挡、面部动作）后再进行解读。"
+  ]
+}

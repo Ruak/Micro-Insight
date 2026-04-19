@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>场景方案 · Micro-Insight</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+  <div class="compliance-strip">
+    <strong>场景叙事仅说明产品设计意图。</strong> 上线需伦理审查、授权流程与人工复核机制。
+  </div>
+
+  <header class="nav" data-open="false">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">Micro-<span>Insight</span></a>
+      <button type="button" class="nav-menu-toggle" aria-expanded="false" aria-controls="site-nav-collapse">菜单</button>
+      <div class="nav-collapse" id="site-nav-collapse">
+        <ul class="nav-links">
+          <li><a href="index.html">首页</a></li>
+          <li><a href="capabilities.html">能力链路</a></li>
+          <li><a href="scenarios.html" aria-current="page">场景方案</a></li>
+          <li><a href="knowledge.html">知识库</a></li>
+          <li><a href="trust.html">合规与信任</a></li>
+        </ul>
+        <div class="nav-cta">
+          <a class="btn btn-ghost" href="capabilities.html">能力链路</a>
+          <a class="btn btn-primary" href="demo.html">演示台</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <p class="breadcrumb"><a href="index.html">首页</a> · 场景方案</p>
+    <h1>两类高敏感场景：如何把「辅助」说清楚</h1>
+    <p class="lead">
+      与系统性综述一致，AI 用于抑郁相关识别仍面临验证与偏差问题（Ghorbankhani &amp; Safara，2025），故界面只使用<strong>线索 / 风险提示 / 建议复核</strong>。校园侧参考对「心理监测」技术风险的公共讨论（S.T.O.P.），默认聚合脱敏与授权。详见 <a href="knowledge.html">知识库</a>。
+    </p>
+  </div>
+
+  <section class="section" style="padding-top:0">
+    <div class="duo">
+      <article class="trio-card">
+        <h3>抑郁康复随访辅助</h3>
+        <p><strong>输入：</strong>在伦理审查框架内采集的访谈/任务视频、结构化症状访谈摘要。<br /><strong>输出：</strong>会话级非言语与自陈文本的<strong>一致性线索</strong>、需回看时间段、模型不确定性；可做多会话趋势图。<br /><strong>禁止：</strong>输出「真实康复 / 未康复」或替代临床量表结论；面部 AI 在抑郁场景仅宜作辅助信号，且系统性综述强调偏见与临床验证仍是主要缺口（Ghorbankhani &amp; Safara，2025）。<br /><strong>必读：</strong><a href="knowledge.html#depression-ai">知识库 §3</a></p>
+        <a href="demo.html">在演示台走一遍 →</a>
+      </article>
+      <article class="trio-card">
+        <h3>校园心理压力 · 群体监测</h3>
+        <p><strong>输入：</strong>告知同意下的班会/心理课片段或一对一访谈录像（禁隐蔽采集）。<br /><strong>输出：</strong>仅对授权角色展示聚合热力；个别线索以 evidence card 形式交付心理咨询师。<br /><strong>强制：</strong>人工复核、误判申诉、数据最小化（Barker 等，2025）与对监测技术批判性共识的回应（S.T.O.P.）。<br /><strong>必读：</strong><a href="knowledge.html#school">知识库 §5</a></p>
+        <a href="trust.html">阅读合规要求 →</a>
+      </article>
+    </div>
+  </section>
+
+  <footer class="footer-site">
+    <nav aria-label="页脚">
+      <a href="index.html">首页</a>
+      <a href="knowledge.html">知识库</a>
+      <a href="demo.html">演示台</a>
+    </nav>
+  </footer>
+
+  <script src="js/site-nav.js"></script>
+</body>
+</html>

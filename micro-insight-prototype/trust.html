@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>合规与信任 · Micro-Insight</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+  <div class="compliance-strip">
+    <strong>本文档用于产品与法务对齐。</strong> 非法律意见；正式文本需由合规方审定。
+  </div>
+
+  <header class="nav" data-open="false">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">Micro-<span>Insight</span></a>
+      <button type="button" class="nav-menu-toggle" aria-expanded="false" aria-controls="site-nav-collapse">菜单</button>
+      <div class="nav-collapse" id="site-nav-collapse">
+        <ul class="nav-links">
+          <li><a href="index.html">首页</a></li>
+          <li><a href="capabilities.html">能力链路</a></li>
+          <li><a href="scenarios.html">场景方案</a></li>
+          <li><a href="knowledge.html">知识库</a></li>
+          <li><a href="trust.html" aria-current="page">合规与信任</a></li>
+        </ul>
+        <div class="nav-cta">
+          <a class="btn btn-ghost" href="demo.html">演示台</a>
+          <a class="btn btn-primary" href="index.html">返回首页</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <p class="breadcrumb"><a href="index.html">首页</a> · 合规与信任</p>
+    <h1>能力边界、数据与人工复核</h1>
+    <p class="lead">与情绪识别伦理综述（Barker 等，2025）及微表情研究评论（Levine，2018）一致：自动面部表情信号易受情境、文化与算法偏差影响，必须保留<strong>人工在环</strong>与<strong>可追溯证据</strong>。完整文献见 <a href="knowledge.html">知识库</a>。</p>
+  </div>
+
+  <section class="section section-dark" style="padding-top:0">
+    <div class="prose" style="max-width:720px">
+      <h2 class="section-intro" style="margin-bottom:0.5rem;font-family:var(--font-display);font-size:1.25rem">必须声明</h2>
+      <ul style="color:var(--muted);padding-left:1.25rem">
+        <li>不输出「确诊」「康复」「测谎」「霸凌定罪」等确定性结论。</li>
+        <li>算法受光照、遮挡、角度与采样频率影响；报告需带质量分与 caveats。</li>
+        <li>高风险档位须触发人工复核流程，并记录操作者与时间。</li>
+      </ul>
+      <h2 class="section-intro" style="margin:1.5rem 0 0.5rem;font-family:var(--font-display);font-size:1.25rem">数据与留存</h2>
+      <p>默认最短留存；支持按机构策略配置删除周期。导出需水印（机构名、报告 ID、模型版本）。</p>
+      <h2 class="section-intro" style="margin:1.5rem 0 0.5rem;font-family:var(--font-display);font-size:1.25rem">科学层面的自我限制</h2>
+      <p>FACS 认证表示掌握编码系统，不等于临床专家（Rosenberg）；微表情自动分析仍受数据与定位限制（Yan 等，2018）；抑郁 AI 工具需面对综述所述的黑箱与泛化风险（Ghorbankhani &amp; Safara，2025）。产品文档应将这些句子暴露给终端用户或采购方。</p>
+      <h2 class="section-intro" style="margin:1.5rem 0 0.5rem;font-family:var(--font-display);font-size:1.25rem">用户体验（参考 frontend-design）</h2>
+      <p>界面用语使用操作性词汇（「建议复核」「证据片段」），避免营销腔与空洞承诺；焦点态与对比度需满足可读性。方法见 <a href="https://github.com/pbakaus/impeccable/tree/main/.cursor/skills/frontend-design">frontend-design</a>。</p>
+      <p style="margin-top:2rem">
+        <a class="btn btn-primary" href="demo.html">返回演示台</a>
+      </p>
+    </div>
+  </section>
+
+  <footer class="footer-site">
+    <nav aria-label="页脚">
+      <a href="index.html">首页</a>
+      <a href="knowledge.html">知识库</a>
+      <a href="demo.html">演示台</a>
+    </nav>
+  </footer>
+
+  <script src="js/site-nav.js"></script>
+</body>
+</html>

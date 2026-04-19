@@ -1,0 +1,43 @@
+请基于下面的 `analysis_context` 输出一个严格 JSON 对象，不要输出 Markdown，不要输出代码块，不要添加 JSON 之外的解释。
+
+输出 JSON schema:
+{
+  "global_assessment": "consistent|inconclusive|conflict",
+  "executive_summary": "string",
+  "confidence_breakdown": {
+    "evidence_strength_mean": 0.0,
+    "cross_modal_agreement_mean": 0.0,
+    "uncertainty_mean": 0.0
+  },
+  "key_evidence": [
+    {
+      "segment_id": "string",
+      "time_range": "HH:MM:SS.mmm-HH:MM:SS.mmm",
+      "observation": "只写观察到的事实",
+      "interpretation": "概率性解释，必须包含不确定性措辞",
+      "modality_alignment": "consistent|inconclusive|conflict",
+      "confidence": 0.0
+    }
+  ],
+  "counter_evidence": [
+    {
+      "segment_id": "string",
+      "time_range": "HH:MM:SS.mmm-HH:MM:SS.mmm",
+      "reason": "说明为何它削弱主结论"
+    }
+  ],
+  "caveats": ["string"],
+  "follow_up": ["string"]
+}
+
+规则:
+1. 只依据输入证据，不得虚构背景。
+2. 必须使用中文。
+3. 必须用概率性措辞，例如“可能”“倾向于”“提示”“存在不确定性”。
+4. 不得输出医学诊断、法律判断、人格定性、欺骗判定结论。
+5. 如果 Voice transcript 不完整，必须在 `caveats` 中明确写出。
+6. `key_evidence` 最多 3 条，`counter_evidence` 最多 3 条。
+7. `confidence_breakdown` 需要直接沿用输入中的统计值，不要自行发明新的评分体系。
+
+analysis_context:
+{{analysis_context}}

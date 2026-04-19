@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>专业知识库 · Micro-Insight</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+  <div class="compliance-strip">
+    <strong>知识库用于产品与风险对齐。</strong> 摘要以公开文献为准；实施医疗或司法动作请咨询持证专业人员。
+  </div>
+
+  <header class="nav" data-open="false">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">Micro-<span>Insight</span></a>
+      <button type="button" class="nav-menu-toggle" aria-expanded="false" aria-controls="site-nav-collapse">菜单</button>
+      <div class="nav-collapse" id="site-nav-collapse">
+        <ul class="nav-links">
+          <li><a href="index.html">首页</a></li>
+          <li><a href="capabilities.html">能力链路</a></li>
+          <li><a href="scenarios.html">场景方案</a></li>
+          <li><a href="knowledge.html" aria-current="page">知识库</a></li>
+          <li><a href="trust.html">合规与信任</a></li>
+        </ul>
+        <div class="nav-cta">
+          <a class="btn btn-ghost" href="demo.html">演示台</a>
+          <a class="btn btn-primary" href="trust.html">能力与边界</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <p class="breadcrumb"><a href="index.html">首页</a> · 专业知识库</p>
+    <h1>与 Micro-Insight 对齐的公开科学依据</h1>
+    <p class="lead">
+      以下内容从面部表情编码、微表情研究限度、抑郁相关 AI 伦理综述及校园筛查公共讨论中整理，用于支撑产品文案与「禁止结论」设计。同一主题存在不同观点时，原型优先采信经同行评审的综述与元分析类表述。
+    </p>
+  </div>
+
+  <section class="section" style="padding-top:0">
+    <article class="kb-topic" id="facs">
+      <h2>1. FACS 与动作单元（AU）</h2>
+      <p>
+        <strong>面部动作编码系统（FACS）</strong>将可见的面部活动分解为解剖学意义上的<strong>动作单元（AU）</strong>。对自发表情段落的 psychometric 研究表明，在训练达标的前提下，多名认证编码员对大量 AU 的<strong>出现、强度与时间</strong>可以达成<strong>良好至优秀</strong>的一致性（Sayette 等，2001）。官方资料说明 FACS 广泛用于科研与动画/计算领域，并强调需通过标准化测试以声明掌握编码能力（Paul Ekman Group）。
+      </p>
+      <p class="kb-implications">
+        <strong>对产品的含义：</strong>自动 AU 检测提供的是「肌肉层」可复核证据，优于直接贴情绪标签；与抑郁、欺骗或「内心真实想法」之间仍须保留情境、基线与专业人员解读。
+      </p>
+      <ul class="kb-ref-list">
+        <li>
+          Sayette, M. A. 等 (2001). A Psychometric Evaluation of the Facial Action Coding System for Assessing Spontaneous Expression. <em>Journal of Nonverbal Behavior</em>.
+          <a href="https://doi.org/10.1023/A:1010671109788" rel="noopener noreferrer">https://doi.org/10.1023/A:1010671109788</a>
+        </li>
+        <li>
+          Paul Ekman Group. Facial Action Coding System (FACS) 概述.
+          <a href="https://www.paulekman.com/facial-action-coding-system" rel="noopener noreferrer">https://www.paulekman.com/facial-action-coding-system</a>
+        </li>
+        <li>
+          Rosenberg, E. Is FACS Training Right for You?（关于通过最终测试与「专家身份」区别的说明）.
+          <a href="https://www.erikarosenberg.com/is-facs-training-right-for-you" rel="noopener noreferrer">https://www.erikarosenberg.com/is-facs-training-right-for-you</a>
+        </li>
+      </ul>
+    </article>
+
+    <article class="kb-topic" id="microexpression">
+      <h2>2. 微表情研究限度与「测谎」叙事</h2>
+      <p>
+        流行文化中常将微表情与识别欺骗等同；心理学界对此有系统质疑。例如 Levine（2018）指出，要从观察到的表情<strong>逆推</strong>欺骗需承担高假阳性风险，表情是社会信号，可被掩饰或策略性管理。自动微表情分析领域也有综述讨论<strong>数据稀缺标注困难、定位与特征</strong>等工程挑战（Yan 等，2018 综述）。另有一项行为研究发现微表情识别存在<strong>群体身份效应</strong>，提示公平性与泛化在临床外推时须审慎（Wu 等，2022）。
+      </p>
+      <p class="kb-implications">
+        <strong>对产品的含义：</strong>MOL/微表情输出只作「需回看的时间段」线索；禁止单独输出测谎、隐瞒或意图断定；报告须并列 AU 与情境文本，并披露质量与不确定性。
+      </p>
+      <ul class="kb-ref-list">
+        <li>
+          Levine, T. R. (2018). Microexpressions Are Not the Best Way to Catch a Liar. <em>Frontiers in Psychology</em>.
+          <a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2018.01672/full" rel="noopener noreferrer">doi:10.3389/fpsyg.2018.01672</a>
+        </li>
+        <li>
+          Yan, W.-J. 等 (2018). 自动微表情分析综述. <em>Frontiers in Psychology</em>.
+          <a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2018.01128/full" rel="noopener noreferrer">doi:10.3389/fpsyg.2018.01128</a>
+        </li>
+        <li>
+          Wu, Q. 等 (2022). An ingroup disadvantage in recognizing micro-expressions. <em>Frontiers in Psychology</em> (PMC).
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9732534/" rel="noopener noreferrer">PMC9732534</a>
+        </li>
+      </ul>
+    </article>
+
+    <article class="kb-topic" id="depression-ai">
+      <h2>3. 抑郁与面部 AI：系统性综述与临床研究语境</h2>
+      <p>
+        面向抑郁症等诊断辅助的 AI 综述普遍指出：<strong>数据偏差、黑箱模型、临床验证不足与伦理治理</strong>仍是主要缺口，并强调<strong>多模态、可解释性与人机协同</strong>（Ghorbankhani &amp; Safara，2025，<em>Artificial Intelligence in Medicine</em>）。面部运动相关的最新研究工作通常在<strong>机构伦理审查与知情同意</strong>框架下采集数据；即便模型性能可观，作者在讨论中也会提醒<strong>人群与文化多样性</strong>等局限（示例：Emoface / npj Mental Health Research，2025）。
+      </p>
+      <p class="kb-implications">
+        <strong>对产品的含义：</strong>抑郁随访场景仅提供「自陈与非言语一致性」类<strong>辅助线索</strong>，替代不了临床访谈与量表；需标注模型版本、训练域与已知偏差。
+      </p>
+      <ul class="kb-ref-list">
+        <li>
+          Ghorbankhani, M., Safara, M. (2025). Artificial intelligence in depression diagnostics: A systematic review… <em>Artificial Intelligence in Medicine</em>.
+          <a href="https://www.sciencedirect.com/science/article/abs/pii/S0933365725002556" rel="noopener noreferrer">ScienceDirect 摘要页</a>
+        </li>
+        <li>
+          Emoface 等 (2025). AI-assisted diagnostic model… facial biomarkers. <em>npj Mental Health Research</em>.
+          <a href="https://www.nature.com/articles/s44184-025-00164-4" rel="noopener noreferrer">https://www.nature.com/articles/s44184-025-00164-4</a>
+        </li>
+      </ul>
+    </article>
+
+    <article class="kb-topic" id="emotion-ethics">
+      <h2>4. 情绪识别技术的伦理框架要点</h2>
+      <p>
+        Barker 等（2025）在情绪识别研究中归纳了<strong>隐私、算法偏见、对参与者心理影响与透明度</strong>等议题，并提出数据最小化、同意机制与跨学科治理等方向，与「情感画像滥用」风险直接相关。
+      </p>
+      <p class="kb-implications">
+        <strong>对产品的含义：</strong>默认最短留存、角色分级、导出审计字段、强制人工复核，与上述框架中的结构性防护一致。
+      </p>
+      <ul class="kb-ref-list">
+        <li>
+          Barker, D. 等 (2025). Ethical Considerations in Emotion Recognition Research. <em>Psychology International</em> (MDPI).
+          <a href="https://www.mdpi.com/2813-9844/7/2/43" rel="noopener noreferrer">https://www.mdpi.com/2813-9844/7/2/43</a>
+        </li>
+      </ul>
+    </article>
+
+    <article class="kb-topic" id="school">
+      <h2>5. 校园场景：筛查、监测与同意的公共讨论</h2>
+      <p>
+        权益组织对校内「心理监测」类技术提出批评，认为若缺乏透明流程与专业解读，可能造成<strong>误判、污名或压制求助</strong>；同时强调学校场景下有效支持应依赖经过验证的工具与人本流程（S.T.O.P.「Orwell's Classroom」报告）。这并不否定校级心理支持本身，而是对<strong>技术部署方式</strong>提出约束。
+      </p>
+      <p class="kb-implications">
+        <strong>对产品的含义：</strong>群体视图必须聚合与脱敏；禁止公开的「问题学生」式排行；系统仅对授权岗位可见个体线索，并保留申诉与复核路径。
+      </p>
+      <ul class="kb-ref-list">
+        <li>
+          Surveillance Technology Oversight Project. Orwell's Classroom.
+          <a href="https://www.stopspying.org/orwells-classroom" rel="noopener noreferrer">https://www.stopspying.org/orwells-classroom</a>
+        </li>
+      </ul>
+    </article>
+
+    <article class="kb-topic" id="alignment">
+      <h2>6. Micro-Insight 与上述结论的对应关系</h2>
+      <ul class="kb-ref-list" style="border-left-color: var(--ink)">
+        <li>系统输出仅为辅助材料，默认包含不确定性、质量分与 caveats。</li>
+        <li>禁止单独由微表情或 AU 推出欺骗、临床确诊或法律责任结论。</li>
+        <li>高风险档位强制人工复核并留痕。</li>
+        <li>与 FACS 对齐时优先展示 AU 证据；情绪用语限定为「线索」而非定论。</li>
+        <li>文献与监管环境变化时，应定期修订本页与 machine-readable 知识库文件。</li>
+      </ul>
+      <p class="kb-json-note">
+        机器可读版本（供后续接入 LLM / CMS）：<a href="data/knowledge-base.json"><code>data/knowledge-base.json</code></a>
+      </p>
+    </article>
+  </section>
+
+  <footer class="footer-site">
+    <nav aria-label="页脚">
+      <a href="index.html">首页</a>
+      <a href="capabilities.html">能力链路</a>
+      <a href="demo.html">演示台</a>
+      <a href="trust.html">合规与信任</a>
+    </nav>
+  </footer>
+
+  <script src="js/site-nav.js"></script>
+</body>
+</html>

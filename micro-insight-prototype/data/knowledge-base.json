@@ -1,0 +1,139 @@
+{
+  "schema_version": "1.0",
+  "title": "Micro-Insight 产品与科学对齐知识库",
+  "last_updated": "2026-04-07",
+  "language": "zh-CN",
+  "disclaimer": "条目用于产品与风险提示对齐，非医学或法律建议。引用以外部公开文献与机构页面为准。",
+  "topics": [
+    {
+      "id": "facs_au",
+      "title_zh": "FACS 与面部动作单元（AU）",
+      "summary_zh": "FACS 将可见面部活动分解为解剖学意义上的动作单元（AU），训练达标的人工编码员可在自发表情上对大量 AU 的出现、强度与时间给出良好至优秀的一致性。其优势在于描述「肌肉层面发生了什么」，而非直接等同于某种情绪标签。",
+      "implications_zh": "自动 AU 检测更适合作为可审计的肌肉层证据；与情绪、临床状态的推断之间必须保留情境与专业复核环节。",
+      "references": [
+        {
+          "type": "journal_article",
+          "authors": "Sayette, M. A. 等",
+          "year": 2001,
+          "title": "A Psychometric Evaluation of the Facial Action Coding System for Assessing Spontaneous Expression",
+          "venue": "Journal of Nonverbal Behavior",
+          "url": "https://doi.org/10.1023/A:1010671109788",
+          "note_zh": "报告 FACS 在自发表情上整体可达到良好至优秀的编码一致性。"
+        },
+        {
+          "type": "official_resource",
+          "organization": "Paul Ekman Group",
+          "title": "Facial Action Coding System (FACS) overview",
+          "url": "https://www.paulekman.com/facial-action-coding-system",
+          "note_zh": "官方对 FACS 用途、手册版本与能力测试的说明。"
+        },
+        {
+          "type": "professional_training",
+          "author": "Erika Rosenberg, Ph.D.",
+          "title": "Is FACS Training Right for You?",
+          "url": "https://www.erikarosenberg.com/is-facs-training-right-for-you",
+          "note_zh": "强调通过最终测试只表示掌握编码系统，不等于临床或领域专家。"
+        }
+      ]
+    },
+    {
+      "id": "microexpression_limits",
+      "title_zh": "微表情与「测谎」叙事：研究界的克制",
+      "summary_zh": "学界对「靠微表情抓谎言」的流行说法有多项批评：微表情出现频率可能很低；表现受掩饰、情境与文化规则影响；将其与欺骗之间划等号易造成假阳性。部分综述指出自动微表情分析仍面临数据、标注与定位等工程难点。",
+      "implications_zh": "Micro-Insight 将微表情/MOL 输出定位为「需要回看的时间窗口线索」，禁止单独支撑欺骗或意图断定；必须与 AU、情境文本及人工复核并列。",
+      "references": [
+        {
+          "type": "journal_article",
+          "authors": "Levine, T. R.",
+          "year": 2018,
+          "title": "Microexpressions Are Not the Best Way to Catch a Liar",
+          "venue": "Frontiers in Psychology",
+          "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2018.01672/full",
+          "note_zh": "观点文章，系统质疑微表情用于识别欺骗的若干前提。"
+        },
+        {
+          "type": "journal_article",
+          "authors": "Yan, W.-J. 等",
+          "year": 2018,
+          "title": "Survey / automatic micro-expression analysis (Frontiers in Psychology)",
+          "venue": "Frontiers in Psychology",
+          "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2018.01128/full",
+          "note_zh": "综述自动微表情分析的任务、进展与挑战。"
+        },
+        {
+          "type": "journal_article",
+          "authors": "Wu, Q. 等",
+          "year": 2022,
+          "title": "An ingroup disadvantage in recognizing micro-expressions",
+          "venue": "Frontiers in Psychology",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9732534/",
+          "note_zh": "微表情识别可能受群体身份影响，提示泛化与公平性风险。"
+        }
+      ]
+    },
+    {
+      "id": "ai_depression_ethics",
+      "title_zh": "抑郁/情感障碍与面部 AI：研究与伦理共同体的关切",
+      "summary_zh": "系统性综述指出：AI 用于抑郁识别仍在方法学、临床验证与公平性上存在显著缺口；多模态与可解释性被认为是负责任落地的方向。面部运动相关研究工作通常在机构伦理审查与知情同意框架下进行；单中心研究常见人群局限，外推需谨慎。",
+      "implications_zh": "抑郁随访场景仅适合「决策支持」：输出一致性线索与不确定性，由持证专业人员在完整评估中解读；产品需记录模型版本与已知偏差。",
+      "references": [
+        {
+          "type": "journal_article",
+          "authors": "Ghorbankhani, M., Safara, M.",
+          "year": 2025,
+          "title": "Artificial intelligence in depression diagnostics: A systematic review of methodologies and clinical applications",
+          "venue": "Artificial Intelligence in Medicine",
+          "url": "https://www.sciencedirect.com/science/article/abs/pii/S0933365725002556",
+          "note_zh": "强调伦理、数据偏差、黑箱与临床转化差距等共性挑战。"
+        },
+        {
+          "type": "journal_article",
+          "organization": "npj Mental Health Research",
+          "year": 2025,
+          "title": "Emoface: AI-assisted diagnostic model ... (facial biomarkers; IRB-approved clinical collection)",
+          "url": "https://www.nature.com/articles/s44184-025-00164-4",
+          "note_zh": "示例性临床研究：在伦理审查下采集面部数据；作者在讨论中指出文化多样性等局限。"
+        }
+      ]
+    },
+    {
+      "id": "emotion_ai_ethics_framework",
+      "title_zh": "情绪识别技术的伦理与安全部署",
+      "summary_zh": "综述性工作讨论自动面部情绪识别的隐私、算法偏见、对参与者心理影响与透明度等问题，并提出数据最小化、同意机制与治理等结构性防护思路。",
+      "implications_zh": "Micro-Insight 默认最短留存、角色分级、导出水印与「人工在环」对应此类框架中的工程化落点。",
+      "references": [
+        {
+          "type": "journal_article",
+          "authors": "Barker, D. 等",
+          "year": 2025,
+          "title": "Ethical Considerations in Emotion Recognition Research",
+          "venue": "Psychology International",
+          "url": "https://www.mdpi.com/2813-9844/7/2/43",
+          "note_zh": "概念框架与学界对情绪识别伦理的讨论汇总。"
+        }
+      ]
+    },
+    {
+      "id": "school_screening_guardrails",
+      "title_zh": "校园场景：筛查与「心理监测」技术的公共讨论",
+      "summary_zh": "公益与政策讨论指出：基于摄像或行为数据的「心理监测」若缺乏透明、同意与专业解读流程，可能带来误判、污名与信任损害；有效支持更需要经过验证的筛查工具与人本流程。",
+      "implications_zh": "校园产品线必须限定在授权、告知同意与校内专业人员复核之内；禁止公开的「情绪定罪」式排行；群体视图仅聚合与脱敏展示。",
+      "references": [
+        {
+          "type": "advocacy_report",
+          "organization": "Surveillance Technology Oversight Project (S.T.O.P.)",
+          "title": "Orwell's Classroom — mental health surveillance in schools",
+          "url": "https://www.stopspying.org/orwells-classroom",
+          "note_zh": "对校内心理监测类产品风险与替代性关怀路径的批评性梳理。"
+        }
+      ]
+    }
+  ],
+  "product_alignment_zh": [
+    "系统输出仅为辅助材料，默认包含不确定性、质量分与 caveats。",
+    " 禁用单独由微表情或 AU 推出的欺骗、确诊、法律责任等表述。",
+    " 高风险结论强制人工复核并留痕。",
+    " 与 FACS 对齐时优先展示 AU 层证据，情绪词仅作「线索」级别。",
+    " 持续跟踪上述文献的新版本与荟萃分析结论，更新本知识库。"
+  ]
+}

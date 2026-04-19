@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Micro-Insight · 微表情辅助分析</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+  <div class="compliance-strip">
+    <strong>辅助分析，非医疗诊断。</strong> 输出为风险提示与证据摘要；重要决策须人工复核。
+  </div>
+
+  <header class="nav" data-open="false">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">Micro-<span>Insight</span></a>
+      <button type="button" class="nav-menu-toggle" aria-expanded="false" aria-controls="site-nav-collapse">菜单</button>
+      <div class="nav-collapse" id="site-nav-collapse">
+        <ul class="nav-links">
+          <li><a href="index.html" aria-current="page">首页</a></li>
+          <li><a href="capabilities.html">能力链路</a></li>
+          <li><a href="scenarios.html">场景方案</a></li>
+          <li><a href="knowledge.html">知识库</a></li>
+          <li><a href="trust.html">合规与信任</a></li>
+        </ul>
+        <div class="nav-cta">
+          <a class="btn btn-ghost" href="capabilities.html">了解技术路线</a>
+          <a class="btn btn-primary" href="demo.html">打开演示台</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-unity">
+    <div class="hero-inner">
+      <div>
+        <p class="hero-kicker">MOL · AU · LLM</p>
+        <h1>把微表情证据摊开在桌面上</h1>
+        <p class="hero-lede">
+          将<strong>微动态（MOL）</strong>、<strong>FACS 意义上的 AU 肌肉证据</strong>与<strong>受文献约束的 LLM 叙述</strong>对齐到同一时间轴。科学共识强调：FACS 擅长描述面部肌肉活动（Sayette 等，2001），而「靠微表情断谎」在学界充满争议（Levine，2018）——本产品的文案与交互与此对齐。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="demo.html">进入演示台</a>
+          <a class="btn btn-ghost" href="trust.html" style="border-color:#555;color:#eee">先读能力与边界</a>
+        </div>
+        <div class="hero-meta">
+          <span><strong>可追溯</strong> 时间轴联动</span>
+          <span><strong>可替换</strong> AU / MOL 模块</span>
+          <span><strong>可约束</strong> LLM 输出 JSON</span>
+        </div>
+      </div>
+      <div class="hero-showcase" aria-hidden="true">
+        <div class="hero-showcase-grid">
+          <div class="hero-showcase-cell">
+            <strong>FACS / AU</strong>
+            AU 描述「哪块肌肉在动」；经训练编码员对自发表情可达成良好至优秀一致性（Sayette 等，2001）。产品优先展示肌肉层证据。
+          </div>
+          <div class="hero-showcase-cell">
+            <strong>微表情限度</strong>
+            微表情不宜单独支撑欺骗推断；自动分析仍受数据与定位限制（Levine，2018；Yan 等，2018 综述）。
+          </div>
+          <div class="hero-showcase-cell hero-showcase-accent">
+            高敏感场景须人机协同与伦理审查（抑郁 AI：Ghorbankhani &amp; Safara，2025；情绪识别伦理：Barker 等，2025）。完整引用见
+            <a href="knowledge.html" style="color:var(--accent-2)">知识库</a>
+            · 界面方法见
+            <a href="https://github.com/pbakaus/impeccable/tree/main/.cursor/skills/frontend-design" style="color:var(--accent-2)">frontend-design</a>。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>先讲清楚科学边界，再进工作台</h2>
+    <p class="section-intro">
+      我们将公开文献中的要点固化为「知识库」页面与 JSON，驱动 LLM 提示词禁区与用户可见说明。这样营销与技术演示不会漂移成「读心」或「测谎」话术。
+    </p>
+    <div class="quad">
+      <article class="trio-card">
+        <h3>能力链路</h3>
+        <p>MOL 微动态、FACS/AU、LLM 约束推理如何顺序衔接，输出何种结构化字段。</p>
+        <a href="capabilities.html">查看链路 →</a>
+      </article>
+      <article class="trio-card">
+        <h3>场景方案</h3>
+        <p>抑郁康复随访与校园心理压力辅助的两类叙事：输入、输出、人工复核。</p>
+        <a href="scenarios.html">进入场景 →</a>
+      </article>
+      <article class="trio-card">
+        <h3>专业知识库</h3>
+        <p>FACS 可靠性、微表情争议、抑郁 AI 综述要点、情绪识别伦理与校园监测批判性讨论——附文献与 <code>knowledge-base.json</code>。</p>
+        <a href="knowledge.html">阅读知识库 →</a>
+      </article>
+      <article class="trio-card">
+        <h3>演示台</h3>
+        <p>主画布 + 检验栏：媒体、信号工作室与证据链联动（模拟数据）。</p>
+        <a href="demo.html">打开演示 →</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section-dark">
+    <h2>下一步</h2>
+    <p class="section-intro">深色磁贴适合作为「行动入口」，和首屏一样采用高对比 CTA，减少杂乱装饰。</p>
+    <div class="cta-row">
+      <a class="cta-tile" href="demo.html">
+        <h3>交互演示台</h3>
+        <p>模拟数据，展示时间轴、信号与证据联动。用于对内评审与投资人走查。</p>
+        <span>立即打开 →</span>
+      </a>
+      <a class="cta-tile" href="trust.html">
+        <h3>合规与信任</h3>
+        <p>数据留存、授权、禁用结论与安全使用说明。对外沟通前必读。</p>
+        <span>阅读说明 →</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="footer-site">
+    <nav aria-label="页脚">
+      <a href="index.html">首页</a>
+      <a href="capabilities.html">能力链路</a>
+      <a href="scenarios.html">场景方案</a>
+      <a href="trust.html">合规与信任</a>
+      <a href="knowledge.html">知识库</a>
+      <a href="demo.html">演示台</a>
+    </nav>
+    <p>静态原型：在 <code>micro-insight-prototype</code> 目录执行 <code>python -m http.server 8765</code>，访问 <code>http://127.0.0.1:8765</code>。</p>
+  </footer>
+
+  <script src="js/site-nav.js"></script>
+</body>
+</html>
