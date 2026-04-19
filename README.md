@@ -17,6 +17,18 @@
 
 运行时会在仓库根目录下生成 `runtime_data/`（会话产物），已在 `.gitignore` 中忽略。
 
+## Git 与 Git LFS
+
+本仓库将大体积二进制（如 MOL 权重 `*.pth`、`Voice/ffmpeg.exe`、部分 `AU` 依赖 DLL）通过 **Git LFS** 管理，以符合 GitHub 单文件 100MB 限制。
+
+克隆前请安装 [Git LFS](https://git-lfs.com) 并在本机执行一次：
+
+```powershell
+git lfs install
+```
+
+再克隆或拉取；若已克隆老版本，在仓库根目录执行 `git lfs pull` 以拉取大文件内容。没有 LFS 时，工作区里只会出现几字节的「指针」文件，程序无法运行。
+
 ## 环境要求
 
 - **操作系统**：当前流水线在 Windows 下验证（AU 依赖目录下的 DLL / OpenFace bridge）。
